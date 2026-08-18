@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TABOT Firmware Flasher</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+    }
+    .card {
+        background: #ffffff;
+        border-radius: 20px;
+        max-width: 480px;
+        width: 100%;
+        padding: 40px 32px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        text-align: center;
+    }
+    .robot-emoji {
+        font-size: 56px;
+        margin-bottom: 8px;
+    }
+    h1 {
+        font-size: 26px;
+        color: #0f172a;
+        margin-bottom: 8px;
+        font-weight: 700;
+    }
+    p.subtitle {
+        color: #64748b;
+        font-size: 15px;
+        margin-bottom: 28px;
+        line-height: 1.5;
+    }
+    .steps {
+        text-align: left;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 28px;
+        font-size: 14px;
+        color: #334155;
+        line-height: 1.8;
+    }
+    .steps b { color: #0f172a; }
+    esp-web-install-button {
+        display: block;
+        width: 100%;
+    }
+    esp-web-install-button::part(activate-button) {
+        width: 100%;
+        padding: 16px;
+        font-size: 17px;
+        font-weight: 600;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    .browser-note {
+        margin-top: 20px;
+        font-size: 12.5px;
+        color: #94a3b8;
+    }
+    .footer {
+        margin-top: 24px;
+        font-size: 12px;
+        color: #cbd5e1;
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <div class="robot-emoji">🤖</div>
+        <h1>TABOT Firmware Flasher</h1>
+        <p class="subtitle">ESP32-S3 par ek click me TABOT firmware install karo — koi code, koi VS Code, koi terminal nahi chahiye.</p>
+
+        <div class="steps">
+            <b>1.</b> ESP32-S3 board ko USB cable se computer se jodo.<br>
+            <b>2.</b> Neeche "Connect" button dabao.<br>
+            <b>3.</b> Apna COM port select karo aur "Install" dabao.<br>
+            <b>4.</b> 1-2 minute wait karo — ho gaya!
+        </div>
+
+        <esp-web-install-button manifest="./manifest.json">
+            <button slot="activate">⚡ Connect &amp; Flash TABOT</button>
+            <span slot="unsupported">Ye browser support nahi karta. Chrome ya Edge use karo (desktop/Android).</span>
+            <span slot="not-allowed">Ye site HTTPS par honi chahiye Web Serial ke liye.</span>
+        </esp-web-install-button>
+
+        <p class="browser-note">Sirf Chrome ya Edge browser (desktop/Android) me kaam karega — Safari/Firefox support nahi karte.</p>
+        <p class="footer">TABOT ESP32-S3 · Built on XiaoZhi AI</p>
+    </div>
+</body>
+</html>
